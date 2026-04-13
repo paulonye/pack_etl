@@ -1,0 +1,16 @@
+# Generated warehouse — never bake this into the image
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+
+# Python bytecode
+**/__pycache__
+**/*.pyc
+**/*.pyo
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
