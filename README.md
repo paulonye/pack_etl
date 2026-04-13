@@ -6,6 +6,28 @@ A mini data warehouse built with DuckDB + Python that ingests three heterogeneou
 
 ## Quick Start
 
+### Option A — Docker (recommended, no local Python setup required)
+
+> **Prerequisites:** Docker installed and running.
+
+```bash
+# Build the image and run the full pipeline in one command
+make
+
+# Or step by step:
+make build      # build the Docker image
+make run        # run the full pipeline (ingest → model → validate → analyse)
+make validate   # run quality checks only (against an existing warehouse)
+make clean      # remove the generated warehouse.duckdb to force a fresh run
+make rebuild    # clean + build (use after code changes)
+```
+
+The generated `warehouse.duckdb` is written to your local `data/` folder via a volume mount, so it persists after the container exits.
+
+### Option B — Local Python
+
+> **Prerequisites:** Python 3.11+
+
 ```bash
 # Install dependencies
 pip install -r requirements.txt
@@ -16,6 +38,8 @@ python src/main.py
 # Run quality checks only (against an existing warehouse, no re-ingestion)
 python src/main.py --validate-only
 ```
+
+> Run all commands from the **project root** (the folder containing `src/`, `models/`, `data/`).
 
 ---
 
